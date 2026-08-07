@@ -6,7 +6,7 @@
 /*   By: lylrandr <lylrandr@student.42lausanne.ch>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 13:33:20 by lylrandr          #+#    #+#             */
-/*   Updated: 2026/03/24 16:53:16 by lylrandr         ###   ########.fr       */
+/*   Updated: 2026/08/07 14:17:12 by lylrandr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 #define MUTANTSTACK_HPP
 
 #include <stack>
-#include <iostream>
-#include <list>
 
 template <typename T>
 class MutantStack : public std::stack<T>{

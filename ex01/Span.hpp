@@ -6,16 +6,20 @@
 /*   By: lylrandr <lylrandr@student.42lausanne.ch>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 17:01:16 by lylrandr          #+#    #+#             */
-/*   Updated: 2026/03/24 02:33:25 by lylrandr         ###   ########.fr       */
+/*   Updated: 2026/08/07 14:25:55 by lylrandr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SPAN_HPP
 #define SPAN_HPP
 
-#include <iostream>
-#include <exception>
-#include <numeric>
+# include <iostream>
+# include <exception>
+# include <numeric>
+# include <vector>
+# include <stdexcept>
+# include <algorithm>
+# include <iterator>
 
 class Span{
 	private :
@@ -28,18 +32,16 @@ class Span{
 		~Span();
 
 		void	addNumber(int value);
-		int		shortestSpan();
-		int		longestSpan();
-	
-		template <typename T>
-		void	addRange(T begin, T end){
-		while (begin != end){
-			addNumber(*begin);
-			++begin;
-		}
-	}
-};
+		unsigned int	shortestSpan() const;
+		unsigned int	longestSpan() const;
 
+		template <typename T>
+		void addRange(T begin, T end){
+			if (this->_v.size() + std::distance(begin, end) > this->_max)
+				throw std::runtime_error("Not enough space in the Span");
+			this->_v.insert(this->_v.end(), begin, end);
+		}
+};
 
 
 #endif

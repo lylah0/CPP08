@@ -6,11 +6,13 @@
 /*   By: lylrandr <lylrandr@student.42lausanne.ch>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/24 14:51:26 by lylrandr          #+#    #+#             */
-/*   Updated: 2026/03/24 16:58:22 by lylrandr         ###   ########.fr       */
+/*   Updated: 2026/08/07 14:13:37 by lylrandr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "MutantStack.hpp"
+#include <iostream>
+#include <list>
 
 void	printStack(MutantStack<int> &mStack){
 	MutantStack<int>::iterator	it;
@@ -69,5 +71,18 @@ int	main(){
 	std::cout << "Stack : " << "[" << s.top() << "]";
 	s.push(10);
 	std::cout << "[" << s.top() << "]" << std::endl;
+
+	std::cout << "===test 5 : it" << std::endl;
+	mStack.push(12);
+	mStack.push(1);
+	MutantStack<int>::iterator it = mStack.begin();
+	MutantStack<int>::iterator ite = mStack.end();
+
+	++it;
+	--it;
+	while (it != ite){
+	std::cout << *it << std::endl;
+	++it;
+	}
 	return (0);
 }
